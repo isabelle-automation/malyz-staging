@@ -37182,7 +37182,7 @@ case 5:s=6
 return A.e(A.bFB("es"),$async$Dt)
 case 6:$.aoF="pt_BR"
 s=7
-return A.e(A.aQL("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ6anhneGxlc3Zxb21wbnhjcnVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyODU4MDcsImV4cCI6MjExMDg2MTgwN30.YpuR6TiQRmJvDtVcdqvw3LCkDh-n4dbhT9Xu-SzSE6Y","https://rzjxgxlesvqompnxcrue.supabase.co"),$async$Dt)
+return A.e(A.aQL("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imptd3dvd2NzbnZ0cG5lbHF2d3VrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMDg1MTEsImV4cCI6MjExMDU4NDUxMX0.aBrXq2W36q-_HFc_YpShbzwISsbpEhz93VEP5RYGSiM","https://jmwwowcsnvtpnelqvwuk.supabase.co"),$async$Dt)
 case 7:if($.au==null)A.bEh()
 p=$.au
 p.toString
@@ -42831,7 +42831,7 @@ return A.e(A.aoH().mH(0,B.a0,new A.byM()),$async$aoX)
 case 7:n=b
 if(n==null||n.length===0){q=!1
 s=1
-break}if(n==="757a2d4"){v.G.sessionStorage.removeItem("malyz_build_reload_for")
+break}if(n==="c259ab3"){v.G.sessionStorage.removeItem("malyz_build_reload_for")
 q=!1
 s=1
 break}m=v.G
