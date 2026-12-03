@@ -43,6 +43,44 @@
 
   <title>MALYZ</title>
   <link rel="manifest" href="manifest.json">
+
+  <!--
+    Captura da URL de abertura no ponto MAIS CEDO possível (parse do
+    HTML, antes do flutter_bootstrap.js e de qualquer código Dart).
+
+    Por quê: com a estratégia de URL por hash (padrão do Flutter web),
+    o fragmento É a rota do framework. Ao abrir um link de e-mail que o
+    servidor recusou (…#error=access_denied&error_code=otp_expired), o
+    Navigator resolve a rota inicial para "/" e anuncia a rota ao
+    engine, que reescreve a barra de endereços SEM o fragmento
+    (prepareExternalUrl('/') não tem hash) — tudo isso antes de o
+    AuthGate ler Uri.base.fragment no initState. Resultado: a decisão
+    via Uri.base via sempre o fragmento vazio e o app caía no login,
+    embora a função de decisão estivesse certa (correção caaf6de,
+    inócua no navegador real — prova visual de 03/12/2026).
+
+    O Dart lê esta captura via lib/boot_url_web.dart
+    (window.__malyzBootUrl) e decide a partir DELA, não de Uri.base.
+
+    sessionStorage: o guarda de versão pode recarregar a página uma
+    vez (flag malyz_build_reload_for presente no parse = reload do
+    guarda em andamento); nesse caso vale a URL guardada da abertura
+    original, e não a URL já normalizada pelo framework.
+  -->
+  <script>
+    try {
+      var malyzPrevBoot = sessionStorage.getItem('malyz_boot_url');
+      var malyzGuardReload = sessionStorage.getItem('malyz_build_reload_for');
+      if (malyzGuardReload && malyzPrevBoot) {
+        window.__malyzBootUrl = malyzPrevBoot;
+      } else {
+        window.__malyzBootUrl = window.location.href;
+        sessionStorage.setItem('malyz_boot_url', window.location.href);
+      }
+    } catch (e) {
+      window.__malyzBootUrl = window.location.href;
+    }
+  </script>
 </head>
 <body>
   <!--
