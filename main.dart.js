@@ -42977,7 +42977,7 @@ return A.e(A.aoR().mI(0,B.a0,new A.bzv()),$async$ap7)
 case 7:n=b
 if(n==null||n.length===0){q=!1
 s=1
-break}if(n==="76f5ced"){v.G.sessionStorage.removeItem("malyz_build_reload_for")
+break}if(n==="878cc68"){v.G.sessionStorage.removeItem("malyz_build_reload_for")
 q=!1
 s=1
 break}m=v.G
@@ -148078,7 +148078,7 @@ q=A.bRb(A.kA().gmv(),q)}o.at=q
 if(B.o.p("https://jmwwowcsnvtpnelqvwuk.supabase.co","jmwwowcsnvtpnelqvwuk")){r=r?"AUSENTE":"ok"
 p=A.ccS()
 if(p==null)p="sem-registro"
-A.ccD("build 76f5ced \xb7 decis\xe3o "+q.a.b+" \xb7 captura "+r+" \xb7 script "+p)}r=o.at.a
+A.ccD("build 878cc68 \xb7 decis\xe3o "+q.a.b+" \xb7 captura "+r+" \xb7 script "+p)}r=o.at.a
 if(r===B.BF)o.x=!0
 if(r===B.BG){o.as=o.Q=!0
 A.ap0()
