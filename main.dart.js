@@ -45183,7 +45183,7 @@ return A.e(A.aqZ().mT(0,B.R,new A.bIK()),$async$are)
 case 7:n=b
 if(n==null||n.length===0){q=!1
 s=1
-break}if(n==="3bf4afd"){v.G.sessionStorage.removeItem("malyz_build_reload_for")
+break}if(n==="4c78789"){v.G.sessionStorage.removeItem("malyz_build_reload_for")
 q=!1
 s=1
 break}m=v.G
@@ -150472,7 +150472,7 @@ for(;;)switch(s){case 0:if(b.length===0){s=1
 break}p=$.G().b
 p===$&&A.c()
 s=3
-return A.e(p.C("imported_items").aS(0,"external_key, visit_id").S("batch_id",a).fS("external_key",b),$async$Kq)
+return A.e(p.C("imported_items").aS(0,"external_key, entity_id").S("batch_id",a).S("entity","visit").fS("external_key",b),$async$Kq)
 case 3:o=a0
 p=t.N
 n=A.aP(p)
@@ -150481,7 +150481,7 @@ n.J(0,A.C(k==null?"":k))}l=A.w(p,t.T)
 for(m=m.gU(o);m.n();){k=m.gv(m)
 j=J.M(k)
 i=j.h(k,"external_key")
-l.j(0,A.C(i==null?"":i),A.a3(j.h(k,"visit_id")))}m=A.a([],t.H7)
+l.j(0,A.C(i==null?"":i),A.a3(j.h(k,"entity_id")))}m=A.a([],t.H7)
 for(k=b.length,j=t.z,h=0;h<b.length;b.length===k||(0,A.y)(b),++h){g=b[h]
 if(n.q(0,g))m.push(A.L(["company_id",c,"link_id",e,"google_event_id",g,"visit_id",l.h(0,g),"decision","imported"],p,j))
 else if(d.q(0,g))m.push(A.L(["company_id",c,"link_id",e,"google_event_id",g,"decision","discarded"],p,j))}if(m.length===0){s=1
@@ -152290,7 +152290,7 @@ q=A.c0g(A.k9().gmG(),q)}o.at=q
 if(B.k.q("https://jmwwowcsnvtpnelqvwuk.supabase.co","jmwwowcsnvtpnelqvwuk")){r=r?"AUSENTE":"ok"
 p=A.cnZ()
 if(p==null)p="sem-registro"
-A.cnH("build 3bf4afd \xb7 decis\xe3o "+q.a.b+" \xb7 captura "+r+" \xb7 script "+p)}r=o.at.a
+A.cnH("build 4c78789 \xb7 decis\xe3o "+q.a.b+" \xb7 captura "+r+" \xb7 script "+p)}r=o.at.a
 if(r===B.Cu)o.x=!0
 if(r===B.Cv){o.as=o.Q=!0
 A.ar7()
