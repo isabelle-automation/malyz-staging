@@ -36830,7 +36830,7 @@ c4i(a,b){var s,r,q=A.bSN(a)
 if(q.length===0)return null
 s=new A.bMv(q)
 if(b){r=t.s
-if(s.$1(A.a(["vou receber","meu pagamento","quanto ganho","meu repasse","falta receber","will i receive","my pay","my payout","i receive","voy a recibir","mi pago","cuanto recibo","cuanto voy a recibir","falta recibir","quando recebo","quando vou receber","quanto eu recebo","meu salario","minha parte","quanto e meu","quanto me toca","meu dinheiro","how much will i get","how much do i get","when do i get paid","my share","cuando recibo","cuando me pagan","mi parte","mi salario","cuanto me toca"],r)))return"mine"
+if(s.$1(A.a(["vou receber","meu pagamento","quanto ganho","meu repasse","falta receber","will i receive","my pay","my payout","i receive","voy a recibir","mi pago","cuanto recibo","cuanto voy a recibir","falta recibir","quando recebo","quando eu recebo","quando vou receber","quanto eu recebo","meu salario","minha parte","quanto e meu","quanto me toca","meu dinheiro","how much will i get","how much do i get","when do i get paid","my share","cuando recibo","cuando me pagan","mi parte","mi salario","cuanto me toca"],r)))return"mine"
 if(s.$1(A.a(["hoje","today","hoy","pra hoje","de hoje","para hoje","for today","para hoy","de hoy"],r)))return"today"
 return null}r=t.s
 if(s.$1(A.a(["falta pagar","pagar a equipe","pagar \xe0 equipe","devo pra equipe","devo para a equipe","quanto falta pagar","owe the team","pay the team","still owe the team","falta pagar al equipo","pagar al equipo","cuanto falta pagar","equipe","equipo","pagar pra equipe","pagar a minha equipe","pagar pras meninas","pagar as meninas","as meninas","minhas meninas","pras meninas","para as meninas","minha equipe","meu pessoal","quanto pago","pago pra","pago pras","pago a equipe","pago as meninas","pagar elas","folha de pagamento","payroll","pay my team","pay the girls","my girls","the girls","how much do i pay","cuanto pago","pagar a las chicas","las chicas","mis chicas","mi equipo","le debo a mi equipo","salario da equipe"],r)))return"team"
@@ -45953,7 +45953,7 @@ return A.e(A.arQ().mX(0,B.U,new A.bLC()),$async$as5)
 case 7:n=b
 if(n==null||n.length===0){q=!1
 s=1
-break}if(n==="e50b3f8"){v.G.sessionStorage.removeItem("malyz_build_reload_for")
+break}if(n==="2c628a6"){v.G.sessionStorage.removeItem("malyz_build_reload_for")
 q=!1
 s=1
 break}m=v.G
@@ -153604,7 +153604,7 @@ q=A.c3x(A.ke().gmL(),q)}o.at=q
 if(B.k.q("https://jmwwowcsnvtpnelqvwuk.supabase.co","jmwwowcsnvtpnelqvwuk")){r=r?"AUSENTE":"ok"
 p=A.cru()
 if(p==null)p="sem-registro"
-A.crb("build e50b3f8 \xb7 decis\xe3o "+q.a.b+" \xb7 captura "+r+" \xb7 script "+p)}r=o.at.a
+A.crb("build 2c628a6 \xb7 decis\xe3o "+q.a.b+" \xb7 captura "+r+" \xb7 script "+p)}r=o.at.a
 if(r===B.D4)o.x=!0
 if(r===B.D5){o.as=o.Q=!0
 A.arZ()
