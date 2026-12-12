@@ -45950,8 +45950,8 @@ case 7:n=b
 l=v.G
 k=l.sessionStorage.getItem("malyz_build_prefetched_for")
 if(k==null)k=null
-m=A.ctW(k,"31af676",n)
-if(n!=null&&n.length!==0&&n==="31af676"){l.sessionStorage.removeItem("malyz_build_prefetched_for")
+m=A.ctW(k,"e0beffd",n)
+if(n!=null&&n.length!==0&&n==="e0beffd"){l.sessionStorage.removeItem("malyz_build_prefetched_for")
 l.sessionStorage.removeItem("malyz_build_reload_for")
 q=!1
 s=1
@@ -154377,7 +154377,7 @@ q=A.c88(A.jo().gmQ(),q)}o.at=q
 if(B.j.q("https://jmwwowcsnvtpnelqvwuk.supabase.co","jmwwowcsnvtpnelqvwuk")){r=r?"AUSENTE":"ok"
 p=A.cwP()
 if(p==null)p="sem-registro"
-A.cwt("build 31af676 \xb7 decis\xe3o "+q.a.b+" \xb7 captura "+r+" \xb7 script "+p)}r=o.at.a
+A.cwt("build e0beffd \xb7 decis\xe3o "+q.a.b+" \xb7 captura "+r+" \xb7 script "+p)}r=o.at.a
 if(r===B.Ds)o.x=!0
 if(r===B.Dt){o.as=o.Q=!0
 A.at4()
@@ -171712,7 +171712,7 @@ h.push(B.jK)
 a8=A.aa4(b,b,b,b,b,b,b,b,b,B.a6,b,b,b,b,b,b,b,b,b,b)
 h.push(A.eA(A.d(A.b("auth.signOut"),b,b,b,b,b,b,b,b),new A.b1a(c),a8))
 h.push(B.aS)
-h.push(A.dy(A.d(A.b("settings.version")+" \xb7 build 31af676",b,b,b,b,B.fp,b,b,b),b,b))
+h.push(A.dy(A.d(A.b("settings.version")+" \xb7 build e0beffd",b,b,b,b,B.fp,b,b,b),b,b))
 return A.cX(!0,A.bJ(h,b,B.bP,b,B.a1,!1),!0,!1,B.ac,!0,!0)},
 Qp(a){return this.b3V(a)},
 b3V(a){var s=0,r=A.k(t.H),q,p=2,o=[],n=this,m,l,k,j
