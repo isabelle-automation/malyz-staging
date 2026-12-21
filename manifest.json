@@ -1,11 +1,11 @@
 {
-    "name": "malyz",
-    "short_name": "malyz",
+    "name": "MALYZ",
+    "short_name": "MALYZ",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F7F5F0",
+    "theme_color": "#194D35",
+    "description": "Where cleaners become CEOs. Gestão completa da sua empresa de limpeza: agenda, equipe, clientes e finanças em um só lugar.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
