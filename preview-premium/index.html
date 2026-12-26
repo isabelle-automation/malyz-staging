@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/malyz-staging/preview-premium/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Where cleaners become CEOs. Gestão completa da sua empresa de limpeza: agenda, equipe, clientes e finanças em um só lugar.">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+  <!-- iOS meta tags & icons -->
+  <meta name="theme-color" content="#194D35">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="MALYZ">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>MALYZ</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!--
+    Captura da URL de abertura no ponto MAIS CEDO possível (parse do
+    HTML, antes do flutter_bootstrap.js e de qualquer código Dart).
+
+    Por quê: com a estratégia de URL por hash (padrão do Flutter web),
+    o fragmento É a rota do framework. Ao abrir um link de e-mail que o
+    servidor recusou (…#error=access_denied&error_code=otp_expired), o
+    Navigator resolve a rota inicial para "/" e anuncia a rota ao
+    engine, que reescreve a barra de endereços SEM o fragmento
+    (prepareExternalUrl('/') não tem hash) — tudo isso antes de o
+    AuthGate ler Uri.base.fragment no initState. Resultado: a decisão
+    via Uri.base via sempre o fragmento vazio e o app caía no login,
+    embora a função de decisão estivesse certa (correção caaf6de,
+    inócua no navegador real — prova visual de 03/12/2026).
+
+    O Dart lê esta captura via lib/boot_url_web.dart
+    (window.__malyzBootUrl) e decide a partir DELA, não de Uri.base.
+
+    sessionStorage: o guarda de versão pode recarregar a página uma
+    vez (flag malyz_build_reload_for presente no parse = reload do
+    guarda em andamento); nesse caso vale a URL guardada da abertura
+    original, e não a URL já normalizada pelo framework.
+  -->
+  <script>
+    try {
+      var malyzHref = window.location.href;
+      // Se a URL de AGORA carrega um link de e-mail (erro, token ou
+      // sessão), ela manda — nunca vale uma URL guardada de uma
+      // abertura anterior da mesma aba (a guardada pode ser a raiz
+      // nua e esconderia o link que acabou de chegar).
+      var malyzHasLink = /(#error=|error_code=|#access_token=|token_hash=|type=recovery)/.test(malyzHref);
+      var malyzPrevBoot = sessionStorage.getItem('malyz_boot_url');
+      var malyzGuardReload = sessionStorage.getItem('malyz_build_reload_for');
+      if (!malyzHasLink && malyzGuardReload && malyzPrevBoot) {
+        window.__malyzBootUrl = malyzPrevBoot;
+      } else {
+        window.__malyzBootUrl = malyzHref;
+        sessionStorage.setItem('malyz_boot_url', malyzHref);
+      }
+      // Diário do script (rodada 3, diagnóstico): grava SÓ a classe
+      // do link e o error_code — nunca a URL nem token. Permite
+      // provar, numa visita posterior qualquer, se este script rodou
+      // e o que ele viu na abertura (o app lê em lib/boot_diag*).
+      var malyzKind = 'plain';
+      var malyzErrCode = '';
+      if (malyzHref.indexOf('token_hash=') !== -1) {
+        malyzKind = 'verifyHash';
+      } else if (/#access_token=/.test(malyzHref) || /#.*type=recovery/.test(malyzHref)) {
+        malyzKind = 'session';
+      } else if (malyzHref.indexOf('#error') !== -1 || malyzHref.indexOf('error_code=') !== -1) {
+        malyzKind = 'linkError';
+        var malyzM = malyzHref.match(/error_code=([^&]+)/);
+        if (malyzM) malyzErrCode = malyzM[1];
+      }
+      localStorage.setItem('malyz_boot_script', JSON.stringify({ kind: malyzKind, errorCode: malyzErrCode, ts: Date.now() }));
+    } catch (e) {
+      window.__malyzBootUrl = window.location.href;
+    }
+  </script>
+  <!-- LM-293: ponte do Web Payments SDK do Square (só tokeniza quando chamada). -->
+  <script src="square_bridge.js" defer></script>
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

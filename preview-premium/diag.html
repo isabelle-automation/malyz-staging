@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MALYZ — Diag (biseção de abertura)</title>
+<!--
+  Página estática de BISEÇÃO do defeito de recuperação de senha
+  (rodada 4, 03/12/2026). HTML/JS puro, SEM Dart e SEM <base>:
+  executa a MESMA captura do web/index.html do app e escreve o
+  resultado NO DOM, em texto visível — separa "o documento/captura
+  falhou" de "o Dart decidiu/renderizou errado" em navegadores onde
+  a engenharia não tem console (navegadores de prova).
+
+  Uso (agente principal, navegador de verdade):
+    https://isabelle-automation.github.io/malyz-staging/diag.html#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired
+  e fotografar/ler esta página inteira.
+
+  Segurança: esta página NUNCA imprime URL crua, token ou hash —
+  só a CLASSE do link (verifyHash/session/linkError/plain), o
+  error_code e caminhos públicos de arquivos do site.
+-->
+<style>
+  body { font-family: monospace; font-size: 14px; line-height: 1.5; margin: 16px; color: #111; background: #f7f5f0; }
+  h1 { font-size: 17px; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #fff; border: 1px solid #ccc; padding: 12px; }
+  textarea { width: 100%; height: 120px; }
+</style>
+<script>
+  // PASSO 0 — ler os diários EXISTENTES antes de qualquer escrita
+  // desta página (a captura replicada abaixo sobrescreve
+  // malyz_boot_script, como o index.html do app faria).
+  window.__diagPrev = { script: null, dart: null };
+  try { window.__diagPrev.script = localStorage.getItem('malyz_boot_script'); } catch (e) {}
+  try { window.__diagPrev.dart = localStorage.getItem('malyz_last_boot'); } catch (e) {}
+
+  // PASSO 1 — CAPTURA REPLICADA: o MESMO código do web/index.html
+  // do app (rodada 3), sem tirar nem pôr. Se este script classifica
+  // linkError aqui e o app mostra login, o problema está do Dart
+  // para dentro (ou o app nem é este documento — ver passo 3).
+  try {
+    var malyzHref = window.location.href;
+    var malyzHasLink = /(#error=|error_code=|#access_token=|token_hash=|type=recovery)/.test(malyzHref);
+    var malyzPrevBoot = sessionStorage.getItem('malyz_boot_url');
+    var malyzGuardReload = sessionStorage.getItem('malyz_build_reload_for');
+    if (!malyzHasLink && malyzGuardReload && malyzPrevBoot) {
+      window.__malyzBootUrl = malyzPrevBoot;
+    } else {
+      window.__malyzBootUrl = malyzHref;
+      sessionStorage.setItem('malyz_boot_url', malyzHref);
+    }
+    var malyzKind = 'plain';
+    var malyzErrCode = '';
+    if (malyzHref.indexOf('token_hash=') !== -1) {
+      malyzKind = 'verifyHash';
+    } else if (/#access_token=/.test(malyzHref) || /#.*type=recovery/.test(malyzHref)) {
+      malyzKind = 'session';
+    } else if (malyzHref.indexOf('#error') !== -1 || malyzHref.indexOf('error_code=') !== -1) {
+      malyzKind = 'linkError';
+      var malyzM = malyzHref.match(/error_code=([^&]+)/);
+      if (malyzM) malyzErrCode = malyzM[1];
+    }
+    localStorage.setItem('malyz_boot_script', JSON.stringify({ kind: malyzKind, errorCode: malyzErrCode, ts: Date.now() }));
+    window.__diagCapture = { kind: malyzKind, errorCode: malyzErrCode };
+  } catch (e) {
+    window.__malyzBootUrl = window.location.href;
+    window.__diagCapture = { kind: 'EXCECAO: ' + e, errorCode: '' };
+  }
+
+  // Classifica uma URL qualquer sem imprimi-la (só a classe sai).
+  function malyzClassOf(u) {
+    if (!u) return 'ausente';
+    if (u.indexOf('token_hash=') !== -1) return 'verifyHash';
+    if (/#access_token=/.test(u) || /#.*type=recovery/.test(u)) return 'session';
+    if (u.indexOf('#error') !== -1 || u.indexOf('error_code=') !== -1) {
+      var m = u.match(/error_code=([^&]+)/);
+      return 'linkError' + (m ? '(' + m[1] + ')' : '');
+    }
+    return 'plain';
+  }
+</script>
+</head>
+<body>
+<h1>DIAG MALYZ — biseção de abertura (rodada 4)</h1>
+<pre id="out">coletando…</pre>
+<p>Relatório completo para copiar:</p>
+<textarea id="copy" readonly></textarea>
+<script>
+  var lines = [];
+  function say(s) { lines.push(s); document.getElementById('out').textContent = lines.join('\n'); }
+  function done() { document.getElementById('copy').value = lines.join('\n'); }
+  function sha256Hex(buf) {
+    return crypto.subtle.digest('SHA-256', buf).then(function (h) {
+      return Array.prototype.map.call(new Uint8Array(h), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    });
+  }
+  function fetchText(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    });
+  }
+  function fetchHash(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      return sha256Hex(buf).then(function (hex) { return { sha: hex, bytes: buf.byteLength }; });
+    });
+  }
+
+  (async function () {
+    var appDir = location.origin + '/malyz-staging/';
+    say('DIAG MALYZ — biseção de abertura (página estática, sem Dart)');
+    say('caminho desta página: ' + location.pathname);
+    say('baseURI desta página: ' + document.baseURI);
+    say('');
+
+    // Captura (passo 1) e diários (passo 0).
+    var cap = window.__diagCapture || { kind: '?', errorCode: '' };
+    say('[captura] classe do link NESTA abertura: ' + cap.kind + (cap.errorCode ? ' (' + cap.errorCode + ')' : ''));
+    say('[captura] window.__malyzBootUrl (classe): ' + malyzClassOf(window.__malyzBootUrl));
+    var ssBoot = null;
+    try { ssBoot = sessionStorage.getItem('malyz_boot_url'); } catch (e) {}
+    say('[captura] sessionStorage malyz_boot_url (classe): ' + malyzClassOf(ssBoot));
+    say('[diário-script] malyz_boot_script ANTES desta página: ' + (window.__diagPrev.script || 'ausente — o script de captura nunca gravou neste navegador'));
+    say('[diário-dart] malyz_last_boot: ' + (window.__diagPrev.dart || 'ausente — o Dart com diário (build >= 76f5ced) nunca rodou neste navegador'));
+    say('');
+
+    // O documento do app e a resolução pela <base> dele.
+    var baseHref = '(não encontrado)';
+    var resolvedMain = '(não resolvido)';
+    var resolvedBoot = '(não resolvido)';
+    try {
+      var idx = await fetchText(appDir + 'index.html');
+      var bm = idx.match(/<base href="([^"]*)">/);
+      if (bm) baseHref = bm[1];
+      say('[app] index.html de /malyz-staging/ contém a captura (__malyzBootUrl): ' + (idx.indexOf('__malyzBootUrl') !== -1 ? 'SIM' : 'NÃO'));
+      var baseAbs = new URL(baseHref, appDir);
+      resolvedBoot = new URL('flutter_bootstrap.js', baseAbs).toString();
+      resolvedMain = new URL('main.dart.js', baseAbs).toString();
+      say('[app] <base href> declarado no index.html do app: ' + baseHref);
+      say('[app] flutter_bootstrap.js que o navegador carrega: ' + resolvedBoot);
+      say('[app] main.dart.js que o navegador EXECUTA: ' + resolvedMain);
+    } catch (e) {
+      say('[app] FALHA lendo o index.html do app: ' + e);
+    }
+    say('');
+
+    // Versões nos três caminhos.
+    try { say('[versão] /malyz-staging/version.json: ' + (await fetchText(appDir + 'version.json')).trim()); }
+    catch (e) { say('[versão] /malyz-staging/version.json: FALHA ' + e); }
+    try { say('[versão] /version.json (raiz do domínio): ' + (await fetchText(location.origin + '/version.json')).trim()); }
+    catch (e) { say('[versão] /version.json (raiz): FALHA ' + e); }
+    say('');
+
+    // Hashes: o main.dart.js EXECUTADO (resolvido pela base) x o do staging.
+    try {
+      var h1 = await fetchHash(appDir + 'main.dart.js');
+      say('[hash] main.dart.js de /malyz-staging/: sha256 ' + h1.sha + ' · ' + h1.bytes + ' bytes');
+    } catch (e) { say('[hash] main.dart.js do staging: FALHA ' + e); }
+    try {
+      var h2 = await fetchHash(resolvedMain);
+      say('[hash] main.dart.js RESOLVIDO pela <base> do app: sha256 ' + h2.sha + ' · ' + h2.bytes + ' bytes');
+    } catch (e) { say('[hash] main.dart.js resolvido: FALHA ' + e); }
+    say('');
+
+    // Service workers e Cache Storage deste navegador.
+    try {
+      if ('serviceWorker' in navigator) {
+        var regs = await navigator.serviceWorker.getRegistrations();
+        if (!regs.length) say('[sw] nenhum service worker registrado');
+        regs.forEach(function (r) {
+          var active = r.active || r.waiting || r.installing;
+          say('[sw] scope ' + r.scope + ' → ' + (active ? active.scriptURL : 'sem worker ativo'));
+        });
+      } else {
+        say('[sw] serviceWorker não suportado');
+      }
+    } catch (e) { say('[sw] FALHA: ' + e); }
+    try {
+      var keys = await caches.keys();
+      say('[cache] Cache Storage: ' + (keys.length ? keys.join(', ') : 'vazio'));
+    } catch (e) { say('[cache] FALHA: ' + e); }
+    say('');
+
+    if (resolvedMain === appDir + 'main.dart.js') {
+      say('VEREDITO: o app executa o main.dart.js do PRÓPRIO staging. Se a captura acima diz linkError e o app mostra login, o defeito está do Dart para dentro.');
+    } else {
+      say('VEREDITO: o app NÃO executa o main.dart.js do staging — a <base href="' + baseHref + '"> faz o navegador carregar o app de OUTRO caminho (' + resolvedMain + '). Nenhuma correção dentro do build de staging aparece na tela enquanto a base apontar para fora de /malyz-staging/.');
+    }
+    done();
+  })();
+</script>
+</body>
+</html>
